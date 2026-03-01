@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-glass-light: rgba(255, 255, 255, 0.7);
+  --color-glass-dark: rgba(20, 20, 20, 0.7);
+  --color-glass-border-light: rgba(255, 255, 255, 0.5);
+  --color-glass-border-dark: rgba(255, 255, 255, 0.1);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-slate-50 text-slate-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-50;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply backdrop-blur-xl bg-white/70 border border-white/50 shadow-lg dark:bg-slate-900/70 dark:border-white/10;
+}
+
+.glass-input {
+  @apply bg-white/50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all
+         dark:bg-slate-800/50 dark:border-slate-700 dark:focus:border-indigo-400 dark:text-white;
+}
